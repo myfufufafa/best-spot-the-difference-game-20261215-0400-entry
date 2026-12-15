@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Clockmaker's Twins — Spot the Difference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="stage">
+  <header id="hud">
+    <div id="title-block">
+      <h1>The Clockmaker's Twins</h1>
+      <p id="scene-name">Scene 1 · The Clockmaker's Atelier</p>
+    </div>
+    <div class="hud-card" id="left-card">
+      <span class="hud-label">Differences left</span>
+      <span class="hud-big"><span id="left-count">10</span> LEFT</span>
+      <span id="found-dots" aria-label="found markers"></span>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Time</span>
+      <span class="hud-big" id="timer">2:30</span>
+      <span id="timer-bar-wrap"><span id="timer-bar"></span></span>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Score</span>
+      <span class="hud-big" id="score">0</span>
+      <span id="streak">streak ×1</span>
+    </div>
+    <div id="controls">
+      <button id="hint-btn" type="button">Hint (H) · <span id="hints-left">3</span></button>
+      <button id="restart-btn" type="button">Restart (R)</button>
+      <button id="mute-btn" type="button">Sound (M)</button>
+    </div>
+  </header>
+
+  <section id="panels">
+    <figure class="panel-wrap">
+      <canvas id="panel-left" width="560" height="420"></canvas>
+      <figcaption>Original</figcaption>
+    </figure>
+    <figure class="panel-wrap">
+      <canvas id="panel-right" width="560" height="420"></canvas>
+      <figcaption>Spot the changes — click either picture</figcaption>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <h2 id="overlay-title">Scene complete!</h2>
+        <p id="overlay-text"></p>
+        <p id="overlay-stars"></p>
+        <button id="overlay-btn" type="button">Next scene</button>
+      </div>
+    </div>
+  </section>
+
+  <footer id="footer">
+    <nav id="scene-tabs" aria-label="Scenes"></nav>
+    <p id="message">Find all 10 differences before the clock runs out. A wrong click costs 5 seconds.</p>
+    <p id="keys">Mouse: click a difference · Arrows: move the brass ring · Enter: mark · H: hint · R: restart · 1–4: scene</p>
+  </footer>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
